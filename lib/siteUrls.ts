@@ -1,11 +1,14 @@
 import { getServices, getBlogPosts } from "@/lib/directus";
 
+import { getDoctorProfiles, doctorName } from "@/lib/directus/doctor";
+
 export type Lang = "az" | "ru" | "en";
 
 const SITE_URL = "https://besmile.az";
 const LANGS: Lang[] = ["az", "ru", "en"];
 
 const STATIC_PAGES = [
+  { path: "services/all-on-6", name: { ru: "All-on-6", az: "All-on-6", en: "All-on-6" } },
   { path: "", name: { ru: "Главная", en: "Home", az: "Ana səhifə" } },
   { path: "about", name: { ru: "О нас", en: "About", az: "Haqqımızda" } },
   { path: "services", name: { ru: "Услуги", en: "Services", az: "Xidmətlər" } },
@@ -49,7 +52,7 @@ function getSlug(item: any) {
 
 export async function getAllSiteUrls() {
   const pages: Array<{
-    type: "static" | "service" | "case" | "blog";
+    type: "static" | "service" | "case" | "blog" | "doctor";
     lang: Lang;
     name: string;
     url: string;
@@ -109,5 +112,15 @@ export async function getAllSiteUrls() {
     }
   }
 
+  for (const doctor of await getDoctorProfiles()) {
+    for (const tr of doctor.translations || []) {
+      const name = doctorName(tr);
+      if (name && LANGS.includes(tr.language)) {
+        pages.push({ type: "doctor", lang: tr.language, name, url: buildUrl(tr.language, `doctors/${doctor.id}`) });
+      }
+    }
+  }
+
   return pages;
 }
+

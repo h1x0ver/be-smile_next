@@ -1,0 +1,154 @@
+[data-home-page][data-design="studio"] {
+  --sea:#006d89;
+  --rule:1px solid #28251e24;
+  --title:clamp(36px,4.7vw,78px);
+  color:#191815;
+}
+[data-home-page][data-design="studio"] :is([data-home="section-header"],.home-section-header),
+[data-home-page][data-design="studio"] [data-home="first-visit"] > div > div {
+  background:none!important; box-shadow:none!important; border:0!important; padding:0!important; border-radius:0;
+}
+[data-home-page][data-design="studio"] :is([data-home="section-header"],.home-section-header) > .pointer-events-none,
+[data-home-page][data-design="studio"] :is([data-home="header-notes"],[data-home="section-note"]) {display:none}
+[data-home-page][data-design="studio"] :is([data-home="section-header"],.home-section-header,.concerns,.clinic-scene) h2 {
+  font-size:var(--title)!important; font-weight:400; text-transform:none; line-height:1.06;
+  letter-spacing:-.058em!important; text-wrap:balance; padding-block:.06em;
+}
+[data-home-page][data-design="studio"] [data-home="section-header"] p {color:#615f59}
+[data-home-page][data-design="studio"] [data-home="hero-v3"] > div {
+ background:radial-gradient(ellipse at 88% 26%,#53352666,transparent 44%),radial-gradient(ellipse at 65% 88%,#10475770,transparent 42%),#100f0e;
+}
+[data-home-page][data-design="studio"] [data-home="hero-v3"] [data-hero="topbar"] {display:none}
+[data-home-page][data-design="studio"] [data-home="hero-v3"] [data-hero="chipPlan"] {display:none}
+[data-home-page][data-design="studio"] [data-home="hero-v3"] [data-hero="description"] {max-width:39ch;color:#eeeae4}
+@media(max-width:899px) {
+ [data-home-page][data-design="studio"] [data-home="hero-v3"] [data-hero="visual"] {width:min(72%,325px);margin:-24px auto -20px}
+ [data-home-page][data-design="studio"] [data-home="hero-v3"] [data-hero="chip"] {display:none}
+ [data-home-page][data-design="studio"] [data-home="hero-v3"] [data-hero="description"] {font-size:15px;line-height:1.55;margin-top:16px}
+}
+.concerns {max-width:var(--home-width);margin:auto;padding:var(--home-space) var(--home-gutter)}
+.concerns>p {font:500 11px Manrope,sans-serif;color:var(--sea);letter-spacing:.17em;margin-bottom:16px}
+.concern-list {position:relative;margin-top:clamp(22px,3vw,52px)}
+.concern {border-top:var(--rule)}
+.concern:last-child {border-bottom:var(--rule)}
+.concern button {cursor:pointer;text-align:left;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1em;width:100%;font-size:clamp(18px,1.82vw,32px);letter-spacing:-.04em;line-height:1.22;padding:1em 0}
+.concern small {color:#77736c;font-size:12px;letter-spacing:0}
+.concern button span {font-size:1.25em;font-weight:300}
+.concern[data-active=true] button {color:var(--sea)}
+.concern[data-active=true] button span {transform:rotate(45deg)}
+.concern p {max-width:46ch;line-height:1.6;color:#575654;font-size:15px}
+.concern img {width:100%;border-radius:24px;aspect-ratio:1;object-fit:cover}
+.concern a,.clinic-scene a {display:inline-flex;align-items:center;gap:1em;padding:13px 22px;background:#101010;color:white;border-radius:40px;margin:18px 0 25px;font-size:15px}
+.consult {margin-top:26px;color:#63615d;font-size:15px}
+.consult a {color:var(--sea);margin-left:.4em;display:inline-block;border-bottom:1px solid}
+@media(min-width:960px){
+ .concern-list {padding-right:48%;}
+ .concern>div:not([hidden]) {position:absolute;right:0;top:0;width:42%;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:0}
+ .concern img {grid-column:1/-1;width: min(100%, 33vw);justify-self:center}
+ .concern a {margin:0;white-space:nowrap}
+ .concern button {min-height:clamp(90px,7.2vw,120px)}
+ .concern-list {min-height:calc(min(33vw,650px) + 155px)}
+
+}
+@media(max-width:959px){
+ .concern>div:not([hidden]) {display:grid;grid-template-columns:32% 1fr;column-gap:15px;padding-bottom:18px;align-items:center}
+ .concern img {grid-row:span 2;border-radius:15px}
+ .concern p {font-size:14px}
+ .concern a {background:none;color:var(--sea);padding:8px 0;margin:0;gap:6px}
+}
+.clinic-scene {position:relative;isolation:isolate;overflow:hidden;min-height:clamp(480px,76svh,920px);display:flex;align-items:flex-end;color:white;margin-block:var(--home-space) 0}
+.clinic-scene img {object-fit:cover;object-position:60% 45%;z-index:-2}
+.clinic-scene:before {content:"";position:absolute;inset:0;background:linear-gradient(35deg,#100e0df5,transparent 78%);z-index:-1}
+.clinic-scene>div {width:min(100%,var(--home-width));margin-inline:auto;padding:var(--home-space) var(--home-gutter)}
+.clinic-scene h2 {max-width:15ch;color:white}
+.clinic-scene a {background:#fffaf3;color:#151515;margin:28px 0 0}
+
+[data-home-page][data-design="studio"] [data-home="cases-grid"]>article,
+[data-home-page][data-design="studio"] [data-home="why-compact"] article,
+[data-home-page][data-design="studio"] [data-home="blog-scroller"] article {
+ background:transparent;box-shadow:none;border:0;border-radius:0;
+}
+[data-home-page][data-design="studio"] [data-home="case-photo"] {border-radius:22px}
+[data-home-page][data-design="studio"] [data-home="why-compact"] article {
+ border-top:var(--rule);color:#171614;padding-inline:4px;
+}
+[data-home-page][data-design="studio"] [data-home="why-compact"] article :is(p,h3,span) {color:#403e39}
+[data-home-page][data-design="studio"] [data-home="why-compact"] article:before {display:none}
+[data-home-page][data-design="studio"] #home-doctors,
+[data-home-page][data-design="studio"] [data-home="doctors"] {background:#121211;color:white}
+[data-home-page][data-design="studio"] [data-home="doctors"]>.pointer-events-none,
+[data-home-page][data-design="studio"] [data-home="doctor-photo"]>.top-5 {display:none}
+[data-home-page][data-design="studio"] .home-section-header :is(h2,p,span) {color:#faf6ef}
+[data-home-page][data-design="studio"] [data-home="doctor-info"] button>div {
+ background:none;backdrop-filter:none;box-shadow:none;border:none;padding:8px;
+}
+[data-home-page][data-design="studio"] [data-home="doctor-info"] h3 {font-size:clamp(22px,2vw,34px);letter-spacing:-.03em}
+[data-home-page][data-design="studio"] [data-home="doctor-toolbar"] :is(button,a) {background:#fffaf0;color:#161510}
+[data-home-page][data-design="studio"] [data-home="doctor-photo"] {background:#171717}
+[data-home-page][data-design="studio"] [data-home="doctor-photo"]>img {transition:scale .85s}
+[data-home-page][data-design="studio"] [data-home="doctor-photo"]:hover>img {scale:1.045}
+[data-home-page][data-design="studio"] [data-home="doctor-info"] {inset:auto 0 0;padding:80px 14px 16px;background:linear-gradient(transparent,#0a0908ed)}
+[data-home-page][data-design="studio"] [aria-labelledby="patient-stories-title"] img {filter:saturate(.65)}
+body:has([data-home-page][data-design="studio"]) [data-home-footer]::after {
+ position:relative;content:"BeSmile.";display:block;text-align:center;font:400 min(21vw,350px)/1.12 Manrope,sans-serif;letter-spacing:-.085em;color:#171816;padding-bottom:30px;
+}
+@media(min-width:1280px) {
+ [data-home-page][data-design="studio"] [data-home="cases-grid"] {grid-template-columns:1.32fr 1fr 1fr;align-items:start}
+ [data-home-page][data-design="studio"] [data-home="cases-grid"]>article:not(:first-child){margin-top:46px}
+ [data-home-page][data-design="studio"] .home-doctor-slide {flex-basis:31%}
+}
+@media(max-width:719px){
+ [data-home-page][data-design="studio"] :is([data-home="cases-grid"],[aria-labelledby="patient-stories-title"] [data-home="story-cards"]) {
+  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:#a49989 transparent;
+ }
+ [data-home-page][data-design="studio"] :is([data-home="cases-grid"],[aria-labelledby="patient-stories-title"] [data-home="story-cards"])>* {
+  flex:0 0 89%;scroll-snap-align:start;
+ }
+ [data-home-page][data-design="studio"] [data-home="cases-grid"] h3 {font-size:18px}
+ [data-home-page][data-design="studio"] [aria-labelledby="patient-stories-title"] [data-home="story-cards"]>button {aspect-ratio:.77}
+}
+@keyframes studio-focus {from{opacity:.5;transform:scale(.98)}}
+@keyframes studio-rise {from{translate:0 14px}}
+@keyframes studio-distance {to{scale:.74;opacity:0}}
+@keyframes studio-zoom {from{scale:1.12}}
+@media(prefers-reduced-motion:no-preference) {
+ .concern img {animation:studio-focus .45s ease-out}
+ .concern button,.concern button span,.clinic-scene a,.concern a {transition:color .3s,transform .35s,background .3s}
+ .concern a:hover,.clinic-scene a:hover {transform:translateY(-3px);background:var(--sea);color:white}
+ [data-home-page][data-design="studio"] a svg {transition:translate .35s}
+ [data-home-page][data-design="studio"] a:hover svg {translate:2px -2px}
+ @supports (animation-timeline:view()) {
+  .clinic-scene img {animation:studio-zoom linear both;animation-timeline:view()}
+  [data-home-page][data-design="studio"] :is(.clinic-scene,.concerns,[data-home="first-visit"]) h2 {
+   animation:studio-rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%;
+  }
+  [data-home-page][data-design="studio"] [data-home="hero-v3"] [data-hero="visual"] {
+   animation:studio-distance linear both;animation-timeline:view();animation-range:exit 0% exit 100%;
+  }
+ }
+}
+@media(min-width:760px){
+ .clinic-scene {background:radial-gradient(ellipse at 70% 35%,#553c2b,transparent 62%),#161311;align-items:center;min-height:clamp(560px,48vw,780px)}
+ .clinic-scene img {width:min(36vw,510px)!important;height:86%!important;inset:7% 10% auto auto!important;object-position:center 55%;border-radius:50% 50% 24px 24px / 35% 35% 24px 24px}
+ .clinic-scene h2 {max-width:48%}
+ .clinic-scene:before {display:none}
+}
+[data-design="studio"] .home-section-header .inline-flex {background:none;padding:0;border:0;box-shadow:none}
+[data-design="studio"] [data-home="doctor-toolbar"] a {border-radius:30px}
+[data-design="studio"] [data-home="cases-grid"] article.bs-rv[data-rv="out"] {opacity:1;transform:none;visibility:visible}
+[data-design="studio"] [data-home="cases-grid"] article {height:auto}
+[data-design="studio"] [data-home="doctor-info"] button>div {background:transparent!important;backdrop-filter:none!important}
+[data-design="studio"] [data-home="why-compact"] article {background:none!important}
+@keyframes studio-mark {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference) {
+ body:has([data-design="studio"]) header img[src*="logo2"] {animation:studio-mark .75s ease-out both}
+ [data-design="studio"] #home-hero-booking:hover {translate:0 -3px}
+}
+@media(min-width:960px) {
+ .concern button span {font-size:0}
+ .concern button span:after {content:"↗";font-size:24px}
+ .concern[data-active=true] button span {transform:none}
+}
+@media(prefers-reduced-motion:reduce) {
+ [data-design="studio"] [data-home="doctor-photo"]:hover>img {scale:1}
+}

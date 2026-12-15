@@ -873,7 +873,7 @@ html[data-nav] .page-shine {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: #b08b57;
+  background: #074f62;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);

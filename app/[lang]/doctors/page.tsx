@@ -272,22 +272,24 @@ function buildDoctorsSchema({
   const pageUrl = getPageUrl(lang);
 
   const physicians = doctors
-    .map((doctor, index) => {
+    .map((doctor) => {
       const name = getDoctorName(doctor, lang);
       const profession = getDoctorProfession(doctor, lang);
       const description = getDoctorDescription(doctor, lang);
       const image = buildDoctorImageUrl(doctor.image);
 
-      if (!name) return null;
+      if (!name || doctor.id == null) return null;
 
-      const doctorId = `${pageUrl}#doctor-${index + 1}`;
+      const url = `${pageUrl}/${doctor.id}`;
+      const doctorId = `${url}#person`;
 
       return {
-        "@type": "Physician",
+        "@type": "Person",
+        url,
         "@id": doctorId,
         name,
         description: description || profession || seo.shortIntro,
-        medicalSpecialty: profession || "Dentistry",
+        jobTitle: profession || undefined,
         image: image || undefined,
         worksFor: {
           "@id": `${SITE_URL}#dentist`,

@@ -65,7 +65,7 @@
 .home [data-home="doctor-toolbar"] > div:last-child { width: 100%; justify-content: space-between; }
 .home :global(.home-doctor-slide) { flex-basis: 86%; min-width: 0; }
 .home :global(.home-doctor-card) { border-radius: 24px; }
-.home [data-home="doctor-photo"] { height: 490px; background: #252624; }
+.home [data-home="doctor-photo"] { height: 490px; background: var(--bs-graphite); }
 .home [data-home="doctor-photo"] > img { height: 100%; }
 .home [data-home="doctor-info"] { position: absolute; inset: auto 16px 16px; margin: 0; z-index: 10; }
 .home [data-home="doctor-info"] button > div { padding: 18px; border-radius: 20px; background: rgba(255, 255, 255, .10); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }

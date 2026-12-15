@@ -15,6 +15,10 @@ export default function HomeMotion() {
     if (!entry.isIntersecting) continue;
     observer.unobserve(entry.target);
     if (media.matches) continue;
+    if (entry.target.matches('[data-home="visit-route"]')) {
+     entry.target.setAttribute("data-route-active", "");
+     continue;
+    }
     const animation = entry.target.animate([
      { opacity: .35, transform: "translate3d(0,24px,0)" },
      { opacity: 1, transform: "translate3d(0,0,0)" },
@@ -24,11 +28,11 @@ export default function HomeMotion() {
    }
   }, { threshold: .06, rootMargin: "0px 0px 30px 0px" });
   function scan() {
-   root!.querySelectorAll('[data-home="section-header"], [data-home="why-reasons"], [data-home="services"] > div > div > a, #patient-stories-title').forEach(element => {
+   root!.querySelectorAll('[data-home="section-header"], [data-home="why-reasons"], [data-home="services"] > div > div > a, #patient-stories-title, [data-home="visit-route"]').forEach(element => {
     if (observed.has(element)) return;
     observed.add(element);
     // Leave the initial viewport and existing Reveal animations untouched.
-    if (element.closest(".bs-rv") || element.getBoundingClientRect().top < innerHeight) return;
+    if (!element.matches('[data-home="visit-route"]') && (element.closest(".bs-rv") || element.getBoundingClientRect().top < innerHeight)) return;
     observer.observe(element);
    });
   }

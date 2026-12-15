@@ -1,4 +1,5 @@
 'use client';
+import { redesign } from "./homeDesign";
 import { decodeHtmlEntities } from "@/lib/displayText";
 import Reveal from "./Reveal";
 
@@ -479,10 +480,10 @@ export default function DoctorsCarousel({
                     </div>
 
                     <div className="mt-4">
-                      <h2 className="text-balance text-[26px] font-[300] uppercase leading-[0.95] tracking-[0.12em] text-[#111111] sm:text-[38px] lg:text-[52px]">
+                      <h2 className="text-balance text-[26px] font-[300] uppercase leading-[0.95] tracking-[0.12em] text-[#111111] sm:text-[38px] lg:text-[52px]">{redesign ? {ru:"Наша команда",en:"Our team",az:"Komandamız"}[lang] : <>
                         {copy.titleTop}{' '}
                         <span className="tracking-[0.08em]">{copy.titleBottom}</span>
-                      </h2>
+                      </>}</h2>
                     </div>
 
                     <div className="mt-4 h-px w-full bg-[linear-gradient(to_right,rgba(17,17,17,0.14),rgba(17,17,17,0.04),transparent)]" />

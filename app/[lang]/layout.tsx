@@ -1,11 +1,11 @@
 import "../globals.css";
+import "../graphite.css";
 import { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import { LayoutClientComponents } from '../../components/LayoutClientComponents';
 import { getNavServiceGroups } from '@/lib/navigation';
 import PageLoader from '@/components/PageLoader';
 import NavigationWarmup from '@/components/NavigationWarmup.client';
@@ -133,7 +133,6 @@ export default async function LangLayout({
         <Header lang={safeLang} serviceGroups={serviceGroups} />
         <main className="min-h-screen overflow-x-clip">{children}</main>
         <Footer lang={safeLang} />
-        <LayoutClientComponents />
         <NavigationWarmup />
 
         {/* Google Ads — loads when the browser is idle, never blocks rendering */}

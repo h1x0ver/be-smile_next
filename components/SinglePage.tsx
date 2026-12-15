@@ -242,8 +242,8 @@ export default function SinglePage({
                     />
                   )}
 
-                  <div data-service="overview" className="overflow-hidden rounded-[32px] border border-[#1d1d1d] bg-[#111111] px-6 py-6 shadow-[0_18px_52px_rgba(0,0,0,0.14)] md:px-7 md:py-7">
-                    <div className="mb-4 text-[10px] uppercase tracking-[0.32em] text-white/40 md:text-[11px]">
+                  <div data-service="overview" className="overflow-hidden rounded-[32px] border border-[#1d1d1d] bs-graphite px-6 py-6 shadow-[0_18px_52px_rgba(0,0,0,0.14)] md:px-7 md:py-7">
+                    <div className="mb-4 text-[10px] uppercase tracking-[0.32em] text-white/70 md:text-[11px]">
                       {t3("Об услуге", "Treatment overview", "Xidmət haqqında")}
                     </div>
 
@@ -272,22 +272,7 @@ export default function SinglePage({
         {accordionItems.length > 0 && (
           <section data-service="details" className="px-4 pb-16 pt-10 md:px-8 md:pb-24 md:pt-14 lg:px-12  lg:pt-18 [content-visibility:auto] [contain-intrinsic-size:1px_1200px]">
             <div className="mx-auto max-w-[1680px]">
-              <div className="mb-8 md:mb-10 lg:mb-12">
-                <div className="inline-flex items-center gap-3 rounded-full border border-white/70 bg-white/72 px-4 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.04)] backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-[#b08b57]" />
-                  <span className="text-[10px] uppercase tracking-[0.32em] text-black/50 md:text-[11px]">
-                    {t3("Подробнее об услуге", "Treatment details", "Xidmət haqqında ətraflı")}
-                  </span>
-                </div>
-              </div>
-
-              <div className="relative overflow-hidden rounded-[40px] border border-white/60 bg-white/52 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.05)] backdrop-blur-md md:p-4 lg:p-5">
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.58),rgba(255,255,255,0.26))]" />
-                <div className="pointer-events-none absolute -left-10 top-10 h-[180px] w-[180px] rounded-full bg-[radial-gradient(closest-side,rgba(234,217,187,0.225),transparent)] scale-[1.6]" />
-                <div className="pointer-events-none absolute right-0 top-0 h-[200px] w-[200px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.525),transparent)] scale-[1.6]" />
-                <div className="pointer-events-none absolute bottom-[-40px] left-[30%] h-[180px] w-[180px] rounded-full bg-[radial-gradient(closest-side,rgba(237,227,208,0.338),transparent)] scale-[1.6]" />
-
-                <div className="relative">
+              <h2 className={styles.detailsTitle}>{t3("Подробнее об услуге", "Treatment details", "Xidmət haqqında ətraflı")}</h2>
                   <Accordion
                     type="single"
                     collapsible
@@ -314,32 +299,21 @@ export default function SinglePage({
                         ""
                       );
 
-                      const isOpen = activeItem === value;
-
                       return (
                         <AccordionItem
                           key={value}
                           value={value}
-                          className={cn(
-                            styles.accordionItem,
-                            "group overflow-hidden rounded-[32px] border transition-all duration-500",
-                            isOpen
-                              ? "border-[#d9c09a]/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(247,241,232,0.96))] shadow-[0_26px_64px_rgba(0,0,0,0.06)]"
-                              : "border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(255,255,255,0.68))] shadow-[0_10px_22px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.05)]"
-                          )}
+                          className={styles.accordionItem}
                         >
                           <AccordionTrigger className={styles.trigger}>
                             <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                             <span className={styles.accTitle}>{accTitle}</span>
-                            <span className={styles.actionText}>{isOpen ? t3("Свернуть", "Close", "Bağla") : t3("Подробнее", "Read more", "Ətraflı")}</span>
                             <span className={styles.toggle} aria-hidden="true"><Plus size={20} strokeWidth={1.4} /></span>
                           </AccordionTrigger>
 
                           <AccordionContent className={styles.accordionContent}>
                             <div className={styles.contentBorder}>
-                              <div data-service="rich-panel" className="relative overflow-hidden rounded-[28px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(255,255,255,0.72))] p-6 shadow-[0_12px_30px_rgba(0,0,0,0.03)] backdrop-blur-md md:p-7 lg:p-8">
-                                <div className="pointer-events-none absolute left-0 top-0 h-full w-[2px] bg-gradient-to-b from-[#d8bc8c] via-[#b08b57] to-transparent" />
-                                <div
+                                                              <div
                                   className={cn(
                                     styles.richText,
                                     "[&_h1]:text-[28px] [&_h1]:font-[300] [&_h1]:leading-[1.08] [&_h1]:text-[#111111]",
@@ -355,15 +329,14 @@ export default function SinglePage({
                                   )}
                                   dangerouslySetInnerHTML={{ __html: accContent }}
                                 />
-                              </div>
+
                             </div>
                           </AccordionContent>
                         </AccordionItem>
                       );
                     })}
                   </Accordion>
-                </div>
-              </div>
+
             </div>
           </section>
         )}
@@ -375,17 +348,15 @@ export default function SinglePage({
             "Service Overview" выше по странице. */}
         <section className="px-4 pb-10 pt-2 md:px-8 md:pb-14 lg:px-12 lg:pb-16">
           <div className="mx-auto max-w-[1680px]">
-            <div className="relative overflow-hidden rounded-[40px] border border-[#1d1d1d] bg-[#111111] px-6 py-10 text-center shadow-[0_20px_60px_rgba(0,0,0,0.14)] md:px-12 md:py-14">
+            <div className="relative overflow-hidden rounded-[40px] border border-[#1d1d1d] bs-graphite px-6 py-10 text-center shadow-[0_20px_60px_rgba(0,0,0,0.14)] md:px-12 md:py-14">
               <div className="pointer-events-none absolute inset-0">
-                <div className="absolute -right-16 -top-16 h-[260px] w-[260px] rounded-full bg-[radial-gradient(closest-side,rgba(217,199,162,0.09),transparent)] scale-[1.6]" />
-                <div className="absolute -left-16 -bottom-16 h-[260px] w-[260px] rounded-full bg-[radial-gradient(closest-side,rgba(217,199,162,0.06),transparent)] scale-[1.6]" />
                 <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:64px_64px]" />
                 <div className="absolute inset-0 rounded-[40px] ring-1 ring-inset ring-white/[0.06]" />
               </div>
 
               <div className="relative">
                 <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#b08b57]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#bec1c6]" />
                   <span className="text-[10px] uppercase tracking-[0.32em] text-white/50 md:text-[11px]">
                     BeSmile Concierge
                   </span>

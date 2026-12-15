@@ -88,3 +88,32 @@
 
 @media (min-width: 768px) { .hero { padding-inline: 32px; } }
 @media (min-width: 1024px) { .hero { padding-inline: 48px; } }
+.detailsTitle { font-size: clamp(26px,3vw,42px); letter-spacing: -.045em; margin-bottom: 24px; }
+.accordion { gap: 0; border-top: 1px solid #cfc6b6; }
+.accordion .accordionItem { border: 0; border-bottom: 1px solid #cfc6b6; border-radius: 0; }
+.accordion .accordionItem[data-state="open"] {
+  --stage-rail: clamp(54px, 8vw, 112px);
+  background: var(--bs-graphite) left / var(--stage-rail) 100% no-repeat #eee9df;
+}
+.accordion .accordionItem[data-state="open"] .trigger {
+  padding-inline-start: 0;
+  grid-template-columns: var(--stage-rail) minmax(0, 1fr) 34px;
+}
+.accordion .accordionItem[data-state="open"] .number {
+  text-align: center;
+  font-size: clamp(19px, 3.2vw, 45px);
+  letter-spacing: -.055em;
+  color: #fafafa;
+}
+.accordion .accordionItem[data-state="open"] .contentBorder {
+  margin-inline-start: calc(var(--stage-rail) + clamp(10px,2vw,22px) - clamp(12px,2.5vw,32px));
+}
+.accordion .trigger { grid-template-columns: 28px minmax(0,1fr) 34px; gap: clamp(10px,2vw,22px); padding: 20px clamp(12px,2.5vw,32px); }
+.accordion .trigger:focus-visible { border-radius: 0; }
+.accordion .number { display: block; align-self: center; margin: 0; color: #756247; }
+.accordion .accTitle { font-size: clamp(18px,2.3vw,30px); }
+.accordion .toggle { width: 34px; height: 34px; border: 0; border-radius: 0; background: transparent; color: #675336; }
+.accordion .trigger[data-state="open"] .toggle { background: transparent; color: #2e2b25; }
+.accordion .accordionContent { padding: 0 clamp(12px,2.5vw,32px) 22px; }
+.accordion .contentBorder { margin: 0 0 0 calc(28px + clamp(10px,2vw,22px)); padding-top: 14px; }
+@media (hover:hover) { .accordion .trigger:hover { background: #8d71470a; } }

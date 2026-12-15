@@ -209,12 +209,11 @@ export default function Footer({ lang }: { lang: Lang }) {
       </div>
 
       <div data-home-footer-container className="relative mx-auto max-w-[1520px]">
-        <div className="relative overflow-hidden rounded-[34px] border border-white/12 bg-[#111111] px-6 py-7 shadow-[0_26px_90px_rgba(0,0,0,0.16)] sm:px-8 sm:py-8 lg:px-10 lg:py-9">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_84%_22%,rgba(201,174,123,0.24),transparent_19%),radial-gradient(circle_at_16%_78%,rgba(255,255,255,0.08),transparent_22%),linear-gradient(90deg,rgba(255,255,255,0.02),transparent_32%,rgba(196,162,110,0.06)_100%)]" />
+        <div className="relative overflow-hidden rounded-[34px] border border-white/12 bs-graphite px-6 py-7 shadow-[0_26px_90px_rgba(0,0,0,0.16)] sm:px-8 sm:py-8 lg:px-10 lg:py-9">
           <div className="relative z-10 grid gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:items-end">
             <div className="min-w-0">
               <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 ">
-                <span className="h-2 w-2 rounded-full bg-[#c9ae7b]" />
+                <span className="h-2 w-2 rounded-full bg-[#bec1c6]" />
                 <span className="font-sans text-[10px] uppercase tracking-[0.34em] text-white/62">
                   {T.badge[lang]}
                 </span>
@@ -240,7 +239,7 @@ export default function Footer({ lang }: { lang: Lang }) {
 
               <Link
                 href={`/${lang}/about`}
-                className="inline-flex h-[50px] items-center justify-center gap-2 rounded-full border border-white/12 bg-white px-6 text-[14px] font-[500] tracking-[-0.01em] text-white/90 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f2ede5]"
+                className="inline-flex h-[50px] items-center justify-center gap-2 rounded-full border border-white/12 bg-white px-6 text-[14px] font-[500] tracking-[-0.01em] text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f2ede5]"
               >
                 {T.explore[lang]}
               </Link>

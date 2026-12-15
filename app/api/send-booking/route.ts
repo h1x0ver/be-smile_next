@@ -38,25 +38,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    console.log("[v0] Booking request received:", {
-      name: body.name,
-      phone: body.phone,
-      date: body.date,
-      time: body.time,
-    });
-
-    if (!RESEND_API_KEY) {
-      console.warn(
-        "[v0] API_KEY not configured. Booking logged but not sent to email service."
-      );
+    if (!RESEND_API_KEY?.trim()) {
+      console.error("[booking] RESEND_API_KEY is missing");
       return NextResponse.json(
-        {
-          success: true,
-          id: `booking-${Date.now()}`,
-          message:
-            "Booking received (email service not configured in development)",
-        },
-        { status: 200 }
+        { error: "Booking email service is unavailable" },
+        { status: 503 }
       );
     }
 
@@ -68,21 +54,12 @@ export async function POST(req: NextRequest) {
       html: buildBookingEmailHtml(body),
     });
 
-    if (error) {
-      console.error("[v0] Resend error:", error);
-
-      return NextResponse.json(
-        {
-          error: "Failed to send email",
-          details: error,
-        },
-        { status: 500 }
-      );
+    if (error || !data?.id) {
+      console.error("[booking] Resend did not accept the email", error?.name);
+      return NextResponse.json({ error: "Failed to send email" }, { status: 502 });
     }
 
-    console.log("[v0] Email sent:", data?.id);
-    console.log("[v0] Email sent successfully via Resend:", data.id);
-
+    console.info("[booking] Resend accepted the email", data.id);
     return NextResponse.json({ success: true, id: data.id }, { status: 200 });
   } catch (error) {
     console.error("[v0] Error in send-booking route:", error);

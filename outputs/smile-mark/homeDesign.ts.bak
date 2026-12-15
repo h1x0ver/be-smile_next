@@ -1,0 +1,3 @@
+// The hero and the team section can be restored independently.
+export const chromeHero = true;
+export const redesign = true;

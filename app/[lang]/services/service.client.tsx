@@ -254,20 +254,12 @@ function StatsBlock({ lang }: { lang: Lang }) {
   return (
     <div
       
-      className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#111111] px-6 py-10 sm:px-8 sm:py-12 md:col-span-2"
+      className="relative overflow-hidden rounded-[30px] border border-white/10 bs-graphite px-6 py-10 sm:px-8 sm:py-12 md:col-span-2"
     >
-      <Glow
-        className="left-[-8%] top-[-40%] h-[300px] w-[300px]"
-        backgroundImage="radial-gradient(circle, rgba(215,189,146,0.18), transparent 70%)"
-      />
-      <Glow
-        className="right-[-6%] bottom-[-40%] h-[260px] w-[260px]"
-        backgroundImage="radial-gradient(circle, rgba(255,255,255,0.07), transparent 70%)"
-      />
 
       <div className="relative z-10">
         <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 sm:mb-10">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#d7bd92]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#bec1c6]" />
           <span className="text-[10px] uppercase tracking-[0.26em] text-white/55">
             {copy.statsTitle[lang]}
           </span>
@@ -404,19 +396,11 @@ function ServiceCard({
 function ClosingCta({ lang }: { lang: Lang }) {
   return (
     <article  className="relative h-full md:col-span-2">
-      <div className="relative flex h-full min-h-[260px] flex-col items-center justify-center overflow-hidden rounded-[30px] border border-white/10 bg-[#111111] px-6 py-14 text-center shadow-[0_24px_80px_rgba(0,0,0,0.16)] sm:py-16">
-        <Glow
-          className="left-[-8%] top-[-30%] h-[320px] w-[320px]"
-          backgroundImage="radial-gradient(circle, rgba(215,189,146,0.2), transparent 70%)"
-        />
-        <Glow
-          className="right-[-8%] bottom-[-30%] h-[320px] w-[320px]"
-          backgroundImage="radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%)"
-        />
+      <div className="relative flex h-full min-h-[260px] flex-col items-center justify-center overflow-hidden rounded-[30px] border border-white/10 bs-graphite px-6 py-14 text-center shadow-[0_24px_80px_rgba(0,0,0,0.16)] sm:py-16">
 
         <div className="relative z-10 mx-auto max-w-[560px]">
           <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#d7bd92]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#bec1c6]" />
             <span className="text-[10px] uppercase tracking-[0.26em] text-white/55">
               {copy.eyebrow[lang]}
             </span>

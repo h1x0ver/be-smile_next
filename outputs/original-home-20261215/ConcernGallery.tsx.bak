@@ -1,0 +1,39 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+
+type Props = {
+  lang: "ru" | "az" | "en";
+  label: string;
+  items: {slug:string; problem:string; solution:string; note:string}[];
+  cta: {title:string; link:string};
+};
+
+export default function ConcernGallery({lang,label,items,cta}:Props) {
+  const [active,setActive] = useState(0);
+  return <section className="concerns" aria-labelledby="concern-title">
+    <p>{label}</p>
+    <h2 id="concern-title">{{ru:"Что вас беспокоит?",en:"What brings you in?",az:"Sizi nə narahat edir?"}[lang]}</h2>
+    <div className="concern-list">
+      {items.map(({problem,solution,note,slug},i) => (
+        <div key={slug} className="concern" data-active={active===i}
+          onPointerEnter={e=>{if(e.pointerType==="mouse" && matchMedia("(min-width: 960px)").matches && !e.currentTarget.parentElement?.querySelector("a:focus")) setActive(i)}}>
+          <button type="button" aria-expanded={active===i} aria-controls={"solution-"+i}
+            onClick={()=>setActive(active===i && matchMedia("(max-width: 959px)").matches ? -1 : i)}
+            onFocus={()=>{if(matchMedia("(min-width: 960px)").matches) setActive(i)}}>
+            <small>0{i+1}</small>{problem}<span aria-hidden>+</span>
+          </button>
+          <div id={"solution-"+i} hidden={active!==i}>
+            <Image src={`/images/concern-${i}.webp`} alt="" width={508} height={508} unoptimized />
+            <p>{note}</p>
+            <Link href={`/${lang}/services/${slug}`}>{solution}<ArrowUpRight size={18}/></Link>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div className="consult">{cta.title} <Link href={`/${lang}/services/diagnostics`}>{cta.link} ↗</Link></div>
+  </section>;
+}

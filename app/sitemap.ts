@@ -4,7 +4,7 @@ import { getAllSiteUrls } from "@/lib/siteUrls";
 const SITE_URL = "https://besmile.az";
 
 type SitePage = {
-  type: "static" | "service" | "case" | "blog";
+  type: "static" | "service" | "case" | "blog" | "doctor";
   lang: "az" | "ru" | "en";
   name: string;
   url: string;
@@ -165,3 +165,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return a.url.localeCompare(b.url);
     });
 }
+

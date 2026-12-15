@@ -236,8 +236,7 @@ export default function BlogCarouselPremium({ posts, lang, limit = 10 }: Props) 
               </div>
 
               <h2 className="mt-5 text-balance text-[28px] font-[300] uppercase leading-[0.92] tracking-[0.14em] text-[#111111] sm:text-[40px] lg:text-[56px] xl:text-[64px]">
-                [ {copy.titleTop}{" "}
-                <span className="tracking-[0.08em]">{copy.titleBottom}</span> ]
+                [&nbsp;{copy.titleTop}&nbsp;]
               </h2>
             </div>
 

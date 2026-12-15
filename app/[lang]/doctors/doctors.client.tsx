@@ -390,7 +390,7 @@ export default function DoctorsClient({ lang, title, intro, doctors }: Props) {
                             className="text-balance text-[31px] font-light leading-[1.04] tracking-[-0.05em] text-black sm:text-[42px] lg:text-[58px] xl:text-[64px]"
                             itemProp="name"
                           >
-                            {fullName}
+                            {doc.id != null && fullName ? <Link href={`/${lang}/doctors/${doc.id}`} className="hover:underline decoration-1 underline-offset-8">{fullName}</Link> : fullName}
                           </h2>
 
                           {profession ? (
@@ -429,11 +429,16 @@ export default function DoctorsClient({ lang, title, intro, doctors }: Props) {
                         <div className="mt-7 flex flex-wrap items-center gap-3">
                           <Link
                             href={`/${lang}/book-online`}
-                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#ffffff] px-5 py-3 text-[13px] font-medium text-white shadow-[0_12px_30px_rgba(17,17,17,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(17,17,17,0.20)]"
+                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#171717] px-5 py-3 text-[13px] font-medium text-white shadow-[0_12px_30px_rgba(17,17,17,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(17,17,17,0.20)]"
                           >
                             <CalendarDays className="h-4 w-4" />
                             {t.bookDoctor}
                           </Link>
+                          {doc.id != null && fullName && (
+                            <Link href={`/${lang}/doctors/${doc.id}`} className="rounded-full border border-black/20 px-5 py-3 text-sm font-medium hover:bg-white">
+                              {lang === "ru" ? "Профиль врача" : lang === "az" ? "Həkimin profili" : "Doctor profile"} ↗
+                            </Link>
+                          )}
 
                           <span className="rounded-full border border-black/10 bg-white/62 px-4 py-2.5 text-[11px] uppercase tracking-[0.22em] text-black/54 backdrop-blur-md">
                             {t.premiumCare}
@@ -460,8 +465,7 @@ export default function DoctorsClient({ lang, title, intro, doctors }: Props) {
 
         <section className="relative z-10 px-4 pb-20 sm:px-6 sm:pb-24 lg:px-10 lg:pb-28">
           <div className="mx-auto max-w-[1600px]">
-            <div className="relative overflow-hidden rounded-[36px] border border-white/60 bg-[#111111] px-6 py-12 shadow-[0_30px_100px_rgba(0,0,0,0.18)] sm:px-10 sm:py-14 lg:px-14 lg:py-20">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,182,129,0.28),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.08),transparent_24%)]" />
+            <div className="relative overflow-hidden rounded-[36px] border border-white/60 bs-graphite px-6 py-12 shadow-[0_30px_100px_rgba(0,0,0,0.18)] sm:px-10 sm:py-14 lg:px-14 lg:py-20">
 
               <div className="relative z-10 max-w-[1000px]">
                 <p className="text-[11px] uppercase tracking-[0.35em] text-white/45 sm:text-xs">

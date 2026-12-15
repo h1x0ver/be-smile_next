@@ -1,0 +1,170 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { mountOptics } from "./smile-optics";
+import styles from "./signature-hero.module.css";
+
+// The first three values are yaw, pitch and twist. The rest blend the materials.
+const poses = [
+  [-.09, .19, -.27, 1, 0, 0],
+  [.22, -.12, .24, 0, 1, 0],
+  [.11, 0, -.41, 0, 0, 1],
+];
+
+function animate(canvas: HTMLCanvasElement, start: number) {
+  const renderer = mountOptics(canvas);
+  if (!renderer) return;
+  const { draw, dispose } = renderer;
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let selected = start;
+  const current = poses[start].slice();
+  const target = current.slice();
+  let frame = 0;
+  let last = 0;
+  let waveStart: number | undefined;
+  let visible = false;
+  let disposed = false;
+
+  function paint(now: number) {
+    frame = 0;
+    const ease = reduced.matches ? 1 : 1 - Math.exp(-Math.min(48, now - last) / 145);
+    last = now;
+    let moving = false;
+    for (let i = 0; i < current.length; i++) {
+      const delta = target[i] - current[i];
+      if (Math.abs(delta) < .0005) current[i] = target[i];
+      else {
+        current[i] += delta * ease;
+        moving = ease < 1;
+      }
+    }
+    if (waveStart === undefined) waveStart = now;
+    if (reduced.matches) waveStart = -Infinity;
+    const wave = Math.min(1, (now - waveStart) / 1560);
+    draw(current, wave);
+    if (!canvas.dataset.ready) canvas.dataset.ready = "true";
+    if (moving || wave < 1) request();
+  }
+
+  function request() {
+    if (visible && !frame && !disposed && !document.hidden) frame = requestAnimationFrame(paint);
+  }
+  function aim(x = 0, y = 0) {
+    const pose = poses[selected];
+    target[0] = pose[0] + x * .24;
+    target[1] = pose[1] - y * .19;
+    target[2] = pose[2] + x * .63 + y * .12;
+    request();
+  }
+  function move(event: PointerEvent) {
+    if (reduced.matches) return;
+    const bounds = canvas.getBoundingClientRect();
+    const clamp = (n: number) => Math.min(1, Math.max(-1, n));
+    aim(clamp((event.clientX - bounds.left) / bounds.width * 2 - 1),
+        clamp((event.clientY - bounds.top) / bounds.height * 2 - 1));
+  }
+  const settle = () => aim();
+  const resize = new ResizeObserver(() => {
+    const width = Math.min(1440, canvas.clientWidth * 2);
+    if (width && canvas.width !== width) {
+      canvas.width = width;
+      canvas.height = Math.round(width * .75);
+      request();
+    }
+  });
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) request();
+    else { cancelAnimationFrame(frame); frame = 0; }
+  });
+  resize.observe(canvas);
+  visibility.observe(canvas);
+  reduced.addEventListener("change", settle);
+  document.addEventListener("visibilitychange", request);
+  canvas.addEventListener("pointermove", move);
+  canvas.addEventListener("pointerdown", move);
+  canvas.addEventListener("pointerleave", settle);
+  canvas.addEventListener("pointercancel", settle);
+  return {
+    select(index: number) {
+      selected = index;
+      for (let i = 0; i < target.length; i++) target[i] = poses[index][i];
+      waveStart = undefined;
+      request();
+    },
+    stop() {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      visibility.disconnect();
+      resize.disconnect();
+      reduced.removeEventListener("change", settle);
+      document.removeEventListener("visibilitychange", request);
+      canvas.removeEventListener("pointermove", move);
+      canvas.removeEventListener("pointerdown", move);
+      canvas.removeEventListener("pointerleave", settle);
+      canvas.removeEventListener("pointercancel", settle);
+      dispose();
+    },
+  };
+}
+
+export default function OpticalSmile({ label, finishes }: { label: string; finishes: string[] }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [selected, setSelected] = useState(0);
+  const [fallback, setFallback] = useState(true);
+  const active = useRef(0);
+  const animation = useRef<ReturnType<typeof animate>>(undefined);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const start = () => {
+      animation.current = animate(canvas, active.current);
+      setFallback(!animation.current);
+    };
+    const stop = () => {
+      animation.current?.stop();
+      animation.current = undefined;
+      delete canvas.dataset.ready;
+    };
+    function lost(event: Event) {
+      event.preventDefault();
+      stop();
+      setFallback(true);
+    }
+    canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener("webglcontextrestored", start);
+    const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 150));
+    const id = idle(start, { timeout: 800 });
+    return () => {
+      (window.cancelIdleCallback ?? window.clearTimeout)(id);
+      canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener("webglcontextrestored", start);
+      stop();
+    };
+  }, []);
+
+  return (
+    <div className={styles.art} data-finish={selected}>
+      <div className={styles.sculpture} aria-hidden="true">
+        <canvas ref={ref} width={960} height={720} />
+        <Image src={`/images/hero/optics-${fallback ? selected : 0}.webp`} alt="" width={1440} height={1080}
+          sizes="(max-width: 760px) 95vw, 54vw" loading="eager" fetchPriority="high" draggable={false} />
+      </div>
+      <div className={styles.palette} role="group" aria-label={label}>
+        <span aria-hidden="true">{finishes[selected]}</span>
+        {finishes.map((name, i) => (
+          <button key={name} type="button" title={name} aria-label={name} aria-pressed={selected === i}
+            onClick={() => {
+              active.current = i;
+              animation.current?.select(i);
+              setSelected(i);
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

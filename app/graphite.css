@@ -1,0 +1,9 @@
+:root {
+  --bs-graphite-stops: #303237, #141517 48%, #050505;
+  --bs-graphite: radial-gradient(ellipse at 85% 110%, var(--bs-graphite-stops));
+}
+
+.bs-graphite,
+.bs-header[data-menu="open"] .bs-header-bar {
+  background: #101113 var(--bs-graphite);
+}

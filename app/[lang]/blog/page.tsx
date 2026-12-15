@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getBlogPosts, Lang } from "@/lib/directus";
+import { getBlogPosts, type Lang } from "@/lib/directus";
+import { getBlogPostCategories } from "@/lib/directus/blog-categories";
 import BlogPageClient from "./blog-page.client";
 
 const SITE_URL = "https://besmile.az";
@@ -71,11 +72,14 @@ export async function generateMetadata({
 }
 
 export default async function BlogPage(
-  props: { params: { lang: Lang } | Promise<{ lang: Lang }> }
+  props: { params: Promise<{ lang: Lang }>; searchParams: Promise<{ category?: string | string[] }> }
 ) {
-  const { lang } = await props.params;
+  const [{ lang }, { category }] = await Promise.all([props.params, props.searchParams]);
+  const [posts, categories] = await Promise.all([getBlogPosts(lang), getBlogPostCategories(lang)]);
 
-  const posts = await getBlogPosts(lang);
-
-  return <BlogPageClient posts={posts as any} lang={lang} />;
+  return <BlogPageClient
+    posts={posts.map(post => ({ ...post, category: categories.get(post.id) ?? null }))}
+    categorySlug={typeof category === "string" ? category : undefined}
+    lang={lang}
+  />;
 }

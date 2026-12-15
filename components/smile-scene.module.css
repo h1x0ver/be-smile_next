@@ -1,0 +1,24 @@
+.root { position: absolute; inset: 0; }
+
+/* The vector smile only appears if the 3D scene is late or unavailable. */
+.fallback {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  opacity: 0; animation: fallback-in .9s 2.4s ease forwards;
+  transition: opacity .9s ease;
+}
+
+.fallback svg { display: block; width: 76%; height: auto; filter: drop-shadow(0 22px 36px #12090688); }
+.fallback[data-hidden="true"] { opacity: 0; animation: none; }
+@keyframes fallback-in { to { opacity: 1; } }
+
+.canvas {
+  position: absolute; inset: -12%;
+  opacity: 0; transition: opacity 1.4s ease;
+}
+.canvas[data-ready="true"] { opacity: 1; }
+.canvas canvas { display: block; width: 100% !important; height: 100% !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fallback, .canvas { transition: none; }
+  .fallback { animation-duration: 0s; }
+}

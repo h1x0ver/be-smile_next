@@ -1359,7 +1359,7 @@ export default function BlogClient({
         )}
 
         <Reveal delay={120} className="mt-16">
-          <div className="rounded-[32px] bg-black text-white p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+          <div className="rounded-[32px] bs-graphite text-white p-8 sm:p-10 shadow-2xl relative overflow-hidden">
             <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-semibold">{ui.ctaTitle}</h3>

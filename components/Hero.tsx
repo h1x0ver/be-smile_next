@@ -1,54 +1,41 @@
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./hero.module.css";
-import SmileSculpture from "./SmileSculpture";
-import { ArrowUpRight } from "lucide-react";
+import SmileScene from "./SmileScene.client";
+import ChromeSmile from "./ChromeSmile.client";
+import { heroArt } from "./homeDesign";
+import { smilePath } from "./hero-smile-path";
+import HeroStatus from "./HeroStatus.client";
+import { ArrowUpRight, ScanLine, ClipboardCheck, Sparkles } from "lucide-react";
 
 type Lang = "ru" | "en" | "az";
 
 const HERO_CONTENT: Record<
   Lang,
   {
-    badge: string;
-    eyebrow: string;
-    titleDesktop1: string;
-    titleDesktop2: string;
-    titleDesktop3?: string;
-    titleMobile1: string;
-    titleMobile2: string;
+    kicker: string;
+    titleLead: string;
+    titleAccent: string;
     description: string;
     primaryCta: string;
-    secondaryCta: string;
-    plaqueLabel: string;
-    plaqueTitle: string;
-    plaqueText: string;
-    topLeftLabel: string;
-    topRightLabel: string;
-    imageAlt: string;
-    stats: {
-      value: string;
-      label: string;
-    }[];
+    servicesCta: string;
+    address: string;
+    scroll: string;
+    cards: { scan: string; plan: string; planNote: string; result: string };
+    stats: { value: string; label: string }[];
   }
 > = {
   ru: {
-    badge: "СТОМАТОЛОГИЯ В БАКУ · BESMILE DENTAL CLINIC",
-    eyebrow: "Эстетика здоровой улыбки",
-    titleDesktop1: "Стоматология",
-    titleDesktop2: "в Баку",
-    titleMobile1: "Стоматология",
-    titleMobile2: "в Баку",
+    kicker: "Стоматология в Баку",
+    titleLead: "Улыбка, которую",
+    titleAccent: "не хочется прятать",
     description:
-      "Современная стоматология в Баку с premium-подходом: точная диагностика, лечение зубов, имплантация, виниры, коронки и естественная эстетика улыбки.",
-    primaryCta: "ЗАПИСАТЬСЯ НА ПРИЁМ",
-    secondaryCta: "ПОСМОТРЕТЬ УСЛУГИ",
-    plaqueLabel: "BESPOKE EXPERIENCE",
-    plaqueTitle: "Эстетика здоровой улыбки",
-    plaqueText:
-      "Индивидуальный план лечения, аккуратная диагностика и результат, который выглядит естественно.",
-    topLeftLabel: "BESMILE",
-    topRightLabel: "BAKU · PREMIUM DENTAL",
-    imageAlt:
-      "Стоматология в Баку BeSmile Dental Clinic — эстетика здоровой улыбки",
+      "Лечение зубов, имплантация, виниры и эстетика улыбки в BeSmile Dental Clinic. Точная 3D-диагностика, понятный план лечения и спокойная атмосфера без спешки.",
+    primaryCta: "Записаться на приём",
+    servicesCta: "Все услуги",
+    address: "Баку, ул. Хана Шушинского, 24",
+    scroll: "Листайте",
+    cards: { scan: "Цифровая 3D-диагностика", plan: "Индивидуальный план", planNote: "до начала лечения", result: "Естественный результат" },
     stats: [
       { value: "10+", label: "лет опыта" },
       { value: "5000+", label: "счастливых улыбок" },
@@ -56,24 +43,16 @@ const HERO_CONTENT: Record<
     ],
   },
   en: {
-    badge: "DENTIST IN BAKU · BESMILE DENTAL CLINIC",
-    eyebrow: "The art of a healthy smile",
-    titleDesktop1: "Dentist",
-    titleDesktop2: "in Baku",
-    titleMobile1: "Dentist",
-    titleMobile2: "in Baku",
+    kicker: "Dentist in Baku",
+    titleLead: "A smile you",
+    titleAccent: "won't want to hide",
     description:
-      "BeSmile Dental Clinic in Baku offers dental treatment, implants, veneers, crowns, whitening and cosmetic dentistry with a precise, premium and personal approach.",
-    primaryCta: "BOOK AN APPOINTMENT",
-    secondaryCta: "EXPLORE SERVICES",
-    plaqueLabel: "BESPOKE EXPERIENCE",
-    plaqueTitle: "The art of a healthy smile",
-    plaqueText:
-      "Comfort-first diagnostics, precise care, and an aesthetic result that feels truly individual.",
-    topLeftLabel: "BESMILE",
-    topRightLabel: "BAKU · PREMIUM DENTAL",
-    imageAlt:
-      "Dentist in Baku BeSmile Dental Clinic — healthy smile aesthetics",
+      "Dental treatment, implants, veneers and smile aesthetics at BeSmile Dental Clinic. Precise 3D diagnostics, a clear treatment plan and a calm, unhurried atmosphere.",
+    primaryCta: "Book an appointment",
+    servicesCta: "Our services",
+    address: "Baku, 24 Khan Shushinski St.",
+    scroll: "Scroll",
+    cards: { scan: "Digital 3D diagnostics", plan: "Personal plan", planNote: "before treatment starts", result: "Natural-looking result" },
     stats: [
       { value: "10+", label: "years of experience" },
       { value: "5000+", label: "happy smiles" },
@@ -81,24 +60,16 @@ const HERO_CONTENT: Record<
     ],
   },
   az: {
-    badge: "BAKIDA STOMATOLOGIYA · BESMILE DENTAL CLINIC",
-    eyebrow: "Sağlam təbəssüm estetikası",
-    titleDesktop1: "Bakıda",
-    titleDesktop2: "stomatologiya",
-    titleMobile1: "Bakıda",
-    titleMobile2: "stomatologiya",
+    kicker: "Bakıda stomatologiya",
+    titleLead: "Gizlətmək istəməyəcəyiniz",
+    titleAccent: "təbəssüm",
     description:
-      "BeSmile Dental Clinic Bakıda diş müalicəsi, implantasiya, vinirlər, diş qapaqları, ağartma və estetik stomatologiya xidmətlərini fərdi yanaşma ilə təqdim edir.",
-    primaryCta: "QƏBULA YAZILIN",
-    secondaryCta: "XİDMƏTLƏRƏ BAXIN",
-    plaqueLabel: "BESPOKE EXPERIENCE",
-    plaqueTitle: "Sağlam təbəssüm estetikası",
-    plaqueText:
-      "Rahat diaqnostika, dəqiq müalicə və standart görünməyən estetik nəticə.",
-    topLeftLabel: "BESMILE",
-    topRightLabel: "BAKU · PREMIUM DENTAL",
-    imageAlt:
-      "Bakıda stomatologiya BeSmile Dental Clinic — sağlam təbəssüm estetikası",
+      "BeSmile Dental Clinic-də diş müalicəsi, implantasiya, vinirlər və təbəssüm estetikası. Dəqiq 3D diaqnostika, aydın müalicə planı və tələsmədən sakit atmosfer.",
+    primaryCta: "Qəbula yazılın",
+    servicesCta: "Bütün xidmətlər",
+    address: "Bakı, Xan Şuşinski küç., 24",
+    scroll: "Aşağı",
+    cards: { scan: "Rəqəmsal 3D diaqnostika", plan: "Fərdi plan", planNote: "müalicədən əvvəl", result: "Təbii nəticə" },
     stats: [
       { value: "10+", label: "il təcrübə" },
       { value: "5000+", label: "xoş təbəssüm" },
@@ -112,28 +83,100 @@ function normalizeLang(lang?: string): Lang {
   return "az";
 }
 
+function LogoSmile() {
+  return (
+    <div className={styles.logoArt} aria-hidden="true">
+      <Image
+        src="/images/hero/besmile-ceramic.webp"
+        width={1800}
+        height={900}
+        alt=""
+        unoptimized
+        loading="eager"
+        fetchPriority="high"
+        draggable={false}
+      />
+      {/* Keep the original mark aligned with the ceramic rendering. */}
+      <svg viewBox="-300 -25 600 300" focusable="false">
+        <path d={smilePath} transform="scale(12) translate(-58.05 0)" fill="#16698a" />
+      </svg>
+    </div>
+  );
+}
+
 export default function Hero({ lang }: { lang?: Lang }) {
   const safeLang = normalizeLang(lang);
   const t = HERO_CONTENT[safeLang];
+  const classic = heroArt === "classic";
+
   return (
-    <section className={styles.hero} data-home="hero-v2" aria-labelledby="home-hero-title">
-      <div className={styles.container}>
-        <div className={styles.masthead}><span>{t.badge}</span><span aria-hidden="true">[ BeSmile ]</span></div>
-        <h1 id="home-hero-title" className={styles.title}><span>{t.titleDesktop1}</span><span>{t.titleDesktop2}</span></h1>
-        <div className={styles.composition}>
-          <div className={styles.copy}>
-            <div><p className={styles.eyebrow}>{t.eyebrow}</p><p className={styles.description}>{t.description}</p></div>
-            <div className={styles.actions}>
-              <Link href={`/${safeLang}/book-online`} prefetch={false} className={styles.primary}><span>{t.primaryCta}</span><ArrowUpRight size={19} aria-hidden="true" /></Link>
-              <Link href={`/${safeLang}/services`} className={styles.secondary}><span>{t.secondaryCta}</span><ArrowUpRight size={18} aria-hidden="true" /></Link>
-            </div>
-          </div>
-          <figure className={styles.media}>
-            <div className={styles.sculpture}><SmileSculpture /></div>
-            <figcaption><span>{t.topLeftLabel} · DENTAL CLINIC</span><span>{safeLang === "ru" ? "Художественный образ" : safeLang === "az" ? "Bədii obraz" : "Campaign image"}</span></figcaption>
-          </figure>
+    <section className={styles.hero} data-graphite={!classic || undefined} data-home="hero-v3" aria-labelledby="home-hero-title">
+      <div className={styles.stage}>
+        {classic && <div className={styles.backdrop} aria-hidden="true">
+          <span className={styles.glowA} />
+          <span className={styles.glowB} />
+          <span className={styles.grid} />
+        </div>}
+
+        <div className={styles.topbar}>
+          <HeroStatus lang={safeLang} className={styles.status} dotClassName={styles.statusDot} />
+          <span className={styles.address}>{t.address}</span>
         </div>
-        <div className={styles.stats}>{t.stats.map(item => <div key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}</div>
+
+        <div className={styles.layout}>
+          <div className={styles.copy}>
+            <h1 id="home-hero-title" className={styles.title}>
+              <span className={styles.kicker}>{t.kicker}</span>
+              <span className={styles.display}>
+                <span className={styles.line}>{t.titleLead}</span>{" "}
+                <span className={`${styles.line} ${styles.accent}`}>{t.titleAccent}</span>
+              </span>
+            </h1>
+            <p className={styles.description}>{t.description}</p>
+
+            <div className={styles.actions}>
+              <Link id="home-hero-booking" href={`/${safeLang}/book-online`} prefetch={false} className={styles.primary}>
+                <span>{t.primaryCta}</span>
+                <ArrowUpRight size={20} aria-hidden="true" />
+              </Link>
+              <Link href={`/${safeLang}/services`} prefetch={false} className={styles.secondary}>
+                <span>{t.servicesCta}</span>
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <dl className={styles.stats}>
+              {t.stats.map(item => (
+                <div key={item.label}>
+                  <dt>{item.label}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {heroArt === "logo" && <LogoSmile />}
+          {heroArt === "chrome" && <ChromeSmile />}
+          {classic && (
+            <div className={styles.visual} aria-hidden="true">
+              <div className={styles.smile}><SmileScene /></div>
+              <div className={`${styles.chip} ${styles.chipScan}`}>
+                <span className={styles.chipIcon}><ScanLine size={16} /></span>
+                <span>{t.cards.scan}</span>
+              </div>
+              <div className={`${styles.chip} ${styles.chipPlan}`}>
+                <span className={styles.chipIcon}><ClipboardCheck size={16} /></span>
+                <span><strong>{t.cards.plan}</strong><small>{t.cards.planNote}</small></span>
+              </div>
+              <div className={`${styles.chip} ${styles.chipResult}`}>
+                <span className={styles.chipIcon}><Sparkles size={16} /></span>
+                <span>{t.cards.result}</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <span className={styles.scroll} aria-hidden="true"><span />{t.scroll}</span>
       </div>
     </section>
   );

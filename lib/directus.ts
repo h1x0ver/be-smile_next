@@ -453,7 +453,7 @@ export async function getGallery() {
 export async function getAboutBlocks() {
   try {
     const res = await fetch(
-      `${DIRECTUS_URL}/items/about?fields=*,image.*,translitions.*`,
+      `${DIRECTUS_URL}/items/about?fields=*,image.*,translations.*`,
       { next: { revalidate: CMS_REVALIDATE_SECONDS, tags: ["directus"] } }
     );
 

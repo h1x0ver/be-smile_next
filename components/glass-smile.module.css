@@ -1,0 +1,24 @@
+.ribbon {
+  transform-origin: 50% 58%;
+  animation: unfold 4.6s cubic-bezier(.2,.72,.24,1) both;
+}
+
+.reflection {
+  transform: translateX(780px);
+  animation: polish 4.6s ease-in-out both;
+}
+
+@keyframes unfold {
+  from { transform: translateY(10px) rotate(-9deg) scaleY(.78); }
+  to { transform: none; }
+}
+
+@keyframes polish {
+  0%, 12% { transform: translateX(0); }
+  100% { transform: translateX(780px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon, .reflection { animation: none; }
+  .reflection { display: none; }
+}

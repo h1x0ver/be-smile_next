@@ -1,0 +1,80 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import OpticalSmile from "./OpticalSmile.client";
+import { smilePath } from "./hero-smile-path";
+import styles from "./signature-hero.module.css";
+
+type Lang = "ru" | "az" | "en";
+
+const copy = {
+  ru: {
+    location: "Стоматология в Баку",
+    lead: "Вам идёт",
+    accent: "улыбаться.",
+    intro: "Имплантация, виниры и лечение зубов в BeSmile. На консультации обсудим варианты, сроки и стоимость.",
+    book: "Записаться на приём",
+    services: "Все услуги",
+    stats: ["лет опыта", "счастливых улыбок", "диагностика"],
+    material: "Материал знака BeSmile",
+    finishes: ["Стекло", "Керамика", "Титан"],
+  },
+  az: {
+    location: "Bakıda stomatologiya",
+    lead: "Gülmək sizə",
+    accent: "yaraşır.",
+    intro: "BeSmile-da diş müalicəsi, implantasiya və vinirlər. İlk görüşdə müalicə variantlarını, müddəti və qiyməti müzakirə edəcəyik.",
+    book: "Qəbula yazılın",
+    services: "Bütün xidmətlər",
+    stats: ["il təcrübə", "xoşbəxt təbəssüm", "diaqnostika"],
+    material: "BeSmile loqosunun materialı",
+    finishes: ["Şüşə", "Keramika", "Titan"],
+  },
+  en: {
+    location: "Dentist in Baku",
+    lead: "A smile",
+    accent: "suits you.",
+    intro: "Dental care, implants and veneers at BeSmile. At your first visit, we’ll talk through your options and what they cost.",
+    book: "Book an appointment",
+    services: "Our services",
+    stats: ["years of experience", "happy smiles", "diagnostics"],
+    material: "BeSmile logo material",
+    finishes: ["Glass", "Ceramic", "Titanium"],
+  },
+};
+
+export default function SignatureHero({ lang }: { lang: Lang }) {
+  const t = copy[lang];
+  return (
+    <section className={styles.hero} aria-labelledby="home-hero-title">
+      <div className={styles.layout}>
+        <div className={styles.copy}>
+          <h1 className={styles.title} id="home-hero-title">
+            <span className={styles.location}>
+              <svg viewBox="34 -1 48 24" fill="currentColor" aria-hidden="true">
+                <path d={smilePath} />
+              </svg>
+              {t.location}
+            </span>
+            <span className={styles.lead}>{t.lead} </span>
+            <em>{t.accent}</em>
+          </h1>
+          <p className={styles.intro}>{t.intro}</p>
+          <div className={styles.links}>
+            <Link href={`/${lang}/book-online`} prefetch={false} id="home-hero-booking" className={styles.book}>
+              {t.book} <ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true" />
+            </Link>
+            <Link href={`/${lang}/services`} prefetch={false} className={styles.services}>
+              {t.services}
+            </Link>
+          </div>
+        </div>
+        <OpticalSmile label={t.material} finishes={t.finishes}/>
+        <dl className={styles.stats}>
+          {["10+", "5000+", "3D"].map((value, i) => (
+            <div key={value}><dt>{t.stats[i]}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,82 @@
+import fs from "node:fs";
+import sharp from "sharp";
+const scale=Number(process.argv[2]||3),w=600*scale,h=300*scale;
+const {min,max,abs,sin,cos,exp,pow,sqrt,hypot,atan2}=Math;
+const match=fs.readFileSync("public/logo.svg","utf8").match(/d="(M79\.081 [^"]+)"/)[1];
+const png=await sharp(Buffer.from(`<svg width="${w}" height="${h}" viewBox="-300 -25 600 300" xmlns="http://www.w3.org/2000/svg"><path d="${match}" transform="scale(12) translate(-58.05 0)"/></svg>`)).extractChannel("alpha").raw().toBuffer();
+const clamp=x=>min(1,max(0,x));
+const soft=x=>clamp(x)**2*(3-2*clamp(x));
+const beam=(x,s)=>exp(-(x*x)/(s*s));
+const mix=(a,b,t)=>a*(1-t)+b*t;
+const layers=[-.0,.26,.47,.688,.897,1.112,1.455];
+const dist=new Float32Array(w*h);
+for(let i=0;i<w*h;i++)dist[i]=png[i]===255?1e4:(png[i]/255-.5)/scale;
+for(const k of [1,-1]) {
+ for(let i=k===1?w+1:w*h-w-2;i>w&&i<w*h-w-1;i+=k){
+  dist[i]=min(dist[i],dist[i-k]+1/scale,dist[i-k*w]+1/scale,dist[i-k*(w+1)]+1.414/scale,dist[i-k*(w-1)]+1.414/scale);
+ }
+}
+const sdf=(x,y)=>{
+ const j=Math.floor(x)+Math.floor(y)*w;
+ return mix(mix(dist[j],dist[j+1],x%1),mix(dist[j+w],dist[j+w+1],x%1),y%1);
+}
+for (const split of [true]){
+ const buffer=Buffer.alloc(w*h*4);
+ const depth=new Float32Array(w*h);
+ const blend=new Float32Array(w*h);
+ const D=new Float32Array(w*h);
+ for(let i=0;i<w*h;i++){
+  if(!png[i]) continue;
+  const x=(i%w+.5)/scale-300,y=(Math.floor(i/w)+.5)/scale-25;
+  const a=abs(atan2(x,y+39)),r=hypot(x,y+39),v=(r-256-6*a*a)/36;
+  const angle=a*(1+.015*v)+sin(14*a)*.0045*v*v;
+  let layer=layers.findIndex(l=>l>angle)-1; if(layer<0)layer=5;
+  let t=(angle-layers[layer])/(layers[layer+1]-layers[layer]);
+  let lx=(t-.5)*2, edge=dist[i], flank=split?min(angle-layers[layer],layer===5?10:layers[layer+1]-angle)*r:200;
+  const central=beam(a,.285);
+  edge-= (.5+.16*layer)*lx*lx+.35*sin(y*.1+x*.07);
+  flank-=pow(abs(v),2)*(.47+.11*layer);
+  let rad=8+12*soft((.85-v)*.68) + (1-central)*.65;
+  let d=min(edge,flank)-max(0,rad-abs(edge-flank))**2/(4*rad);
+  let z= .9*min(d,0)+5.3*(1-exp(-.18*max(0,d)))+min(d,0);
+  z+= (split?(3.75*(1-lx*lx)+1.06*(1-lx**4))*(layer===5?.65:1):0);
+  z+=3.2*(1-v*v)+.93*v+.64*sin(5*a+.7*v)+.6*sin(31*a+v)*v+.26*sin(23*a-.9*v)+.17*cos(lx*7-v);
+  z+=split?.078*cos(lx*9+.65*v)*cos(v+.2)+.01*sin(120*a-2*v):0;
+  D[i]=d;
+  depth[i]=z;
+  blend[i]=flank;
+  buffer[4*i+3]=Math.round(255*clamp(.5+scale*(d+.19)));
+ }
+ const height=(x,y)=>{
+   let j=Math.floor(x)+Math.floor(y)*w;
+   return mix(mix(depth[j],depth[j+1],x%1),mix(depth[j+w],depth[j+w+1],x%1),y%1);
+ }
+ for(let i=0;i<w*h;i++){
+  if(!buffer[4*i+3])continue;
+  const X=i%w,Y=Math.floor(i/w),x=(X+.5)/scale-300,y=(Y+.5)/scale-25,d=D[i];
+  const a=abs(atan2(x,y+39)),r=hypot(x,y+39),v=(r-256-6*a*a)/36;
+  let step=1.3*scale;
+  const u=(height(X-step,Y)-height(X+step,Y))*scale/(2*step);
+  const b=(height(X,Y-step)-height(X,Y+step))*scale/(2*step);
+  const k=1/hypot(u,b,1),nx=u*k,ny=b*k,nz=k;
+  const side=soft((a-.18)/1.2), blue=soft((a-.86)/.855);
+  const translucency= .07+.29*side+.38*soft((v+.25)*.85)+.16*beam(d,7)+.19*beam(blend[i],6);
+  const light= (nz*.85-ny*.65-nx*.35)*.475+.554;
+  const shadow=(1-.48*beam(blend[i],4.4))*(1-.11*beam(d,1.2));
+  const f=nx+.00041*x+.13*ny+.037*sin(y*.025)+.064*sin(16*a);
+  const shine=.82*beam(f+.24,.024)*beam(ny+.085,.15)+.46*beam(f+.19,.012)*beam(ny+.08,.135)+.24*beam(ny+.56,.085)*beam(f,.5)+.3*beam(f-.52,.09)*beam(ny-.13,.4)+.21*beam(ny+.09,.27)*beam(f+.2,.17)+.12*beam(ny+.1,.3)*beam(f-.19,.05)+.34*beam(d-.65,.58)+.28*beam(ny-.61,.065)*beam(f,.3)+.74*beam(ny+.23,.022)*beam(f+.14,.11);
+  const body=[1,.971,.908], frost=[.38,.64,.78], tip=[.052,.32,.44];
+  for(let c=0;c<3;c++){
+   const base=mix(mix(body[c],frost[c],clamp(translucency)),tip[c],blue*.93);
+   let val=base*light*shadow+1.14*shine*[.91,.98,1][c];
+   val=val>.77?.77+.23*(1-exp(-4.35*(val-.77))):val;
+   buffer[4*i+c]=Math.round(255*clamp(val)**.68);
+  }
+ }
+ const graphic=sharp(buffer,{raw:{width:w,height:h,channels:4}});
+ const name='outputs/smile-mark/'+'ceramic';
+ await graphic.clone().resize(1800).webp({quality:93,alphaQuality:97,effort:6}).toFile(name+'.webp');
+ await graphic.resize(900).flatten({background:"#1b1c20"}).png().toFile(name+'.png');
+}
+
+

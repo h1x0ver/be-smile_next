@@ -1,3 +1,5 @@
+import { redesign } from "@/components/homeDesign";
+import "./studio.css";
 import type { Metadata } from "next";
 import styles from "./home.module.css";
 import { Suspense } from "react";
@@ -13,6 +15,9 @@ import { getCases, getBlogPosts } from "@/lib/directus";
 import BlogCarouselPremium from "@/components/BlogCarouselPremium";
 import HomeFaq from "@/components/HomeFaq";
 import ServicesMarquee from "@/components/ServicesMarquee";
+import HomeSituations from "@/components/HomeSituations";
+import HomeFirstVisit from "@/components/HomeFirstVisit";
+import HomeMobileBar from "@/components/HomeMobileBar";
 import { getNavServiceGroups } from "@/lib/navigation";
 import { buildDentistSchema } from "@/lib/seo";
 export type Lang = "en" | "ru" | "az";
@@ -521,19 +526,22 @@ export default async function HomePage(props: PageProps) {
 
       <HomeSmoothScroll />
       <HomeMotion />
-      <div data-home-page className={`${styles.home} relative overflow-clip bg-[#f8f6f1]`}>
+      <div data-design={redesign ? "studio" : undefined} data-home-page className={`${styles.home} relative overflow-clip bg-[#f8f6f1]`}>
         <div className="relative z-10">
           <Hero lang={lang} />
           <Suspense fallback={<div aria-hidden="true" className="h-20" />}>
             <HomeMarquee lang={lang} />
           </Suspense>
+          <HomeSituations lang={lang} />
           <Suspense fallback={<SectionSkeleton />}><WhyUs lang={lang} /></Suspense>
-          <PatientReviews lang={lang} />
+          <HomeFirstVisit lang={lang} />
           <Suspense fallback={<SectionSkeleton />}><Doctors lang={lang} /></Suspense>
+          <PatientReviews lang={lang} />
           <Suspense fallback={<SectionSkeleton />}><HomeCases lang={lang} /></Suspense>
           <Suspense fallback={<SectionSkeleton />}><ServicesSection lang={lang} /></Suspense>
-          <Suspense fallback={<SectionSkeleton />}><HomeBlog lang={lang} /></Suspense>
           <HomeFaq lang={lang} items={HOME_FAQ[lang]} />
+          <Suspense fallback={<SectionSkeleton />}><HomeBlog lang={lang} /></Suspense>
+          <HomeMobileBar lang={lang} />
         </div>
       </div>
     </>

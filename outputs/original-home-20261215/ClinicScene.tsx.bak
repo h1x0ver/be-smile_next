@@ -1,0 +1,18 @@
+import Link from "next/link";
+import Image from "next/image";
+
+export default function ClinicScene({lang}:{lang:"ru"|"az"|"en"}) {
+  const [title,link] = {
+    ru:["Пространство, в котором спокойно","О клинике"],
+    en:["A space to feel at ease","Explore the clinic"],
+    az:["Özünüzü rahat hiss etdiyiniz məkan","Klinika haqqında"]
+  }[lang];
+
+  return <section className="clinic-scene">
+    <Image src="/images/hero/reception.webp" alt="" fill sizes="100vw" unoptimized />
+    <div>
+      <h2>{title}</h2>
+      <Link href={`/${lang}/about`}>{link} <span>↗</span></Link>
+    </div>
+  </section>;
+}

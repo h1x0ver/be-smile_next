@@ -21,7 +21,7 @@ export default function PatientReviews({ lang }: { lang: Lang }) {
  function close() { dialog.current?.close(); setActive(null); }
  return <section className={styles.section} aria-labelledby="patient-stories-title">
   <div className={styles.container}>
-   <div className={styles.heading} data-home="section-header"><div><p className={styles.label}>{t.label}</p><h2 id="patient-stories-title">[ {t.title} <span>{t.accent}</span> ]</h2></div><p className={styles.intro}>{t.intro}</p></div>
+   <div className={styles.heading} data-home="section-header"><div><p className={styles.label}>{t.label}</p><h2 id="patient-stories-title">[&nbsp;{t.title} <span>{t.accent}</span>&nbsp;]</h2></div><p className={styles.intro}>{t.intro}</p></div>
    <div className={styles.cards}>{VIDEOS.map((video, index) => <button key={index} type="button" className={styles.card} onClick={() => open(index)} aria-label={`${video.src ? t.watch : t.soon} — ${t.story} ${index + 1}`}>
     {video.poster && <img className={styles.poster} src={video.poster} alt="" loading="lazy" />}
     <div className={styles.art} hidden={!!video.poster} aria-hidden="true"><div className={styles.orbit}/><div className={styles.pearl}/><div className={styles.smile}/></div>

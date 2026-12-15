@@ -372,7 +372,7 @@ export default function Header({
         className="bs-header fixed inset-x-0 top-0 z-[999]"
       >
         {/* ===== Utility bar (desktop) ===== */}
-        <div className="hidden h-9 border-b border-black/[0.06] bg-[#111111] text-white/70 xl:block">
+        <div className="hidden h-9 border-b border-black/[0.06] bs-graphite text-white/70 xl:block">
           <div className="mx-auto flex h-full max-w-[1520px] items-center justify-between px-8 text-[11px] tracking-[0.06em]">
             <div className="flex items-center gap-6">
               <span className="flex items-center gap-2">
@@ -600,7 +600,7 @@ export default function Header({
                     </Link>
                   )}
 
-                  <div className="rounded-[24px] bg-[#111111] p-5">
+                  <div className="rounded-[24px] bs-graphite p-5">
                     <p className="text-[15px] text-white">{t.consultTitle}</p>
                     <p className="mt-1 text-[13px] leading-relaxed text-white/55">{t.consultText}</p>
                     <div className="mt-4 flex items-center gap-2">
@@ -652,7 +652,7 @@ export default function Header({
                 ))}
                 <Link onClick={closeForNavigation}
                   href={href("book-online")} prefetch={false}
-                  className="flex items-center justify-between gap-3 rounded-[20px] bg-[#111111] p-4"
+                  className="flex items-center justify-between gap-3 rounded-[20px] bs-graphite p-4"
                 >
                   <span className="text-[14px] text-white">{t.book}</span>
                   <ArrowRight className="h-4 w-4 text-white" />
@@ -667,12 +667,9 @@ export default function Header({
           <div
             id="bs-mobile-menu"
             data-state={mobileOpen ? "open" : "closing"}
-            className="bs-mobile absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain bg-[#0e0e0e] text-white xl:hidden"
+            className="bs-mobile absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain bs-graphite text-white xl:hidden"
           >
-            {/* Decor: warm glow + the BeSmile smile arc as a watermark */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-              <div className="absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(201,163,95,0.22),transparent)]" />
-              <div className="absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(22,105,138,0.24),transparent)]" />
               <svg viewBox="0 0 200 80" className="bs-m-arc absolute -right-10 bottom-24 w-[110%] text-white/[0.035]" fill="none">
                 <path d="M6 10c22 62 166 62 188 0" stroke="currentColor" strokeWidth="14" strokeLinecap="round" />
               </svg>

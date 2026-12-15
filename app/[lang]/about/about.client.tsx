@@ -74,14 +74,11 @@ function PremiumGlowCard({
       onMouseMove={handleMove}
       className={`group relative overflow-hidden ${className}`}
     >
-      {!reduceMotion && (
-        <motion.div
-          className="pointer-events-none absolute -inset-24 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-          style={{
-            background: glowBackground,
-          }}
-        />
-      )}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-24 opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:hidden"
+        style={{ background: glowBackground }}
+      />
       {children}
     </motion.div>
   );
@@ -160,12 +157,12 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
           >
             <div className="inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/70 px-4 py-2 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.06)]">
               <span className="h-2 w-2 rounded-full bg-[#b08b57] animate-pulse" />
-              <span className="text-[10px] uppercase tracking-[0.35em] text-black/60 sm:text-xs">
+              <span className="text-[10px] uppercase tracking-[0.35em] text-[#454943] sm:text-xs">
                 Premium healthcare experience
               </span>
             </div>
 
-            <p className="mx-auto mt-8 max-w-[820px] text-center text-[16px] leading-[1.8] text-black/70 sm:text-[18px] lg:text-[22px]">
+            <p className="mx-auto mt-8 max-w-[820px] text-center text-[16px] leading-[1.8] text-[#454943] sm:text-[18px] lg:text-[22px]">
               {lang === "ru" &&
                 "Мы создали пространство, где профессионализм врачей, эстетика, доверие и комфорт пациента ощущаются в каждой детали."}
               {lang === "en" &&
@@ -181,7 +178,7 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
               <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.15))]" />
               <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#c9ae7b]/15 blur-3xl transition-transform duration-700 group-hover:scale-125" />
               <div className="relative z-10 flex h-full flex-col justify-between">
-                <p className="text-[11px] uppercase tracking-[0.35em] text-black/45 sm:text-xs">
+                <p className="text-[11px] uppercase tracking-[0.35em] text-[#454943] sm:text-xs">
                   {lang === "ru" && "философия"}
                   {lang === "en" && "philosophy"}
                   {lang === "az" && "fəlsəfə"}
@@ -212,7 +209,7 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                     )}
                   </h2>
 
-                  <p className="mt-6 max-w-[720px] text-[15px] leading-[1.9] text-black/65 sm:text-[16px] lg:text-[18px]">
+                  <p className="mt-6 max-w-[720px] text-[15px] leading-[1.9] text-[#454943] sm:text-[16px] lg:text-[18px]">
                     {lang === "ru" &&
                       "BeSmile — это пространство современной стоматологии в Баку, где экспертный подход, эстетика улыбки и комфорт пациента соединяются в каждой детали."}
                     {lang === "en" &&
@@ -267,7 +264,7 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                 >
                   <PremiumGlowCard className="rounded-[28px] border border-black/8 bg-white/60 px-6 py-5 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.05)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
                     <div className="relative z-10 flex items-end justify-between gap-4">
-                      <span className="text-[13px] uppercase tracking-[0.25em] text-black/45">
+                      <span className="text-[13px] uppercase tracking-[0.25em] text-[#454943]">
                         {item.label}
                       </span>
                       <span className="text-[28px] font-light tracking-[-0.04em] text-black/85">
@@ -344,12 +341,12 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                             className="h-[320px] w-full object-cover sm:h-[420px] lg:h-[560px]"
                           />
                         ) : (
-                          <div className="flex h-[320px] items-center justify-center text-black/30 sm:h-[420px] lg:h-[560px]">
+                          <div className="flex h-[320px] items-center justify-center text-[#454943] sm:h-[420px] lg:h-[560px]">
                             No image
                           </div>
                         )}
 
-                        <div className="absolute left-4 top-4 z-20 rounded-full border border-white/30 bg-white/20 px-4 py-2 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+                        <div className="absolute left-4 top-4 z-20 rounded-full border border-white/30 bg-[#182622]/90 px-4 py-2 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
                           <span className="text-[11px] uppercase tracking-[0.3em] text-white">
                             {String(index + 1).padStart(2, "0")}
                           </span>
@@ -369,7 +366,7 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                         className={`max-w-[720px] ${isImageLeft ? "lg:ml-auto" : "lg:mr-auto"
                           }`}
                       >
-                        <p className="mb-4 text-[11px] uppercase tracking-[0.36em] text-black/40 sm:text-xs">
+                        <p className="mb-4 text-[11px] uppercase tracking-[0.36em] text-[#454943] sm:text-xs">
                           {lang === "ru" && "раздел"}
                           {lang === "en" && "section"}
                           {lang === "az" && "bölmə"} /{" "}
@@ -383,17 +380,17 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                         <div className="mt-6 h-px w-20 bg-black/15" />
 
                         <div
-                          className="about-rich mt-8 max-w-[640px] text-[15px] leading-[1.95] text-black/68 sm:text-[16px] lg:text-[18px]"
+                          className="about-rich mt-8 max-w-[640px] text-[15px] leading-[1.95] text-[#454943] sm:text-[16px] lg:text-[18px]"
                           dangerouslySetInnerHTML={{ __html: description }}
                         />
 
                         <div className="mt-10 flex flex-wrap gap-3">
-                          <span className="rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-[11px] uppercase tracking-[0.24em] text-black/55 transition-colors duration-300 hover:bg-black/[0.05]">
+                          <span className="rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-[11px] uppercase tracking-[0.24em] text-[#454943] transition-colors duration-300 hover:bg-black/[0.05]">
                             {lang === "ru" && "Премиальный сервис"}
                             {lang === "en" && "Premium care"}
                             {lang === "az" && "Premium xidmət"}
                           </span>
-                          <span className="rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-[11px] uppercase tracking-[0.24em] text-black/55 transition-colors duration-300 hover:bg-black/[0.05]">
+                          <span className="rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-[11px] uppercase tracking-[0.24em] text-[#454943] transition-colors duration-300 hover:bg-black/[0.05]">
                             {lang === "ru" && "Профессиональная команда"}
                             {lang === "en" && "Expert team"}
                             {lang === "az" && "Peşəkar komanda"}
@@ -427,7 +424,7 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
             >
               <div className="inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/70 px-4 py-2 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
                 <span className="h-2 w-2 rounded-full bg-[#b08b57]" />
-                <span className="text-[10px] uppercase tracking-[0.35em] text-black/55 sm:text-xs">
+                <span className="text-[10px] uppercase tracking-[0.35em] text-[#454943] sm:text-xs">
                   {lang === "ru" && "FAQ"}
                   {lang === "en" && "FAQ"}
                   {lang === "az" && "FAQ"}
@@ -440,7 +437,7 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                 {lang === "az" && "BeSmile haqqında suallar"}
               </h2>
 
-              <p className="mx-auto mt-5 max-w-[720px] text-[15px] leading-[1.9] text-black/60 sm:text-[17px]">
+              <p className="mx-auto mt-5 max-w-[720px] text-[15px] leading-[1.9] text-[#454943] sm:text-[17px]">
                 {lang === "ru" &&
                   "Коротко о клинике, услугах, подходе к лечению и записи на консультацию."}
                 {lang === "en" &&
@@ -473,7 +470,7 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                     <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.78),rgba(255,255,255,0.42))]" />
 
                     <div className="relative z-10 grid gap-4 md:grid-cols-[90px_1fr] md:gap-8">
-                      <div className="text-[13px] uppercase tracking-[0.28em] text-black/34">
+                      <div className="text-[13px] uppercase tracking-[0.28em] text-[#454943]">
                         {String(index + 1).padStart(2, "0")}
                       </div>
 
@@ -482,7 +479,7 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                           {item.question}
                         </h3>
 
-                        <p className="mt-4 max-w-[820px] text-[15px] leading-[1.85] text-black/62 sm:text-[16px]">
+                        <p className="mt-4 max-w-[820px] text-[15px] leading-[1.85] text-[#454943] sm:text-[16px]">
                           {item.answer}
                         </p>
                       </div>
@@ -510,12 +507,10 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                   transformStyle: "preserve-3d",
                 }
             }
-            className="relative overflow-hidden rounded-[36px] border border-white/60 bg-[#111111] px-6 py-12 shadow-[0_30px_100px_rgba(0,0,0,0.18)] sm:px-10 sm:py-14 lg:px-14 lg:py-20"
+            className="relative overflow-hidden rounded-[36px] border border-white/60 bs-graphite px-6 py-12 shadow-[0_30px_100px_rgba(0,0,0,0.18)] sm:px-10 sm:py-14 lg:px-14 lg:py-20"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,182,129,0.28),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.08),transparent_24%)]" />
-            <div className="absolute inset-0 opacity-70 [background:linear-gradient(115deg,transparent,rgba(255,255,255,0.05),transparent)]" />
             <div className="relative z-10 max-w-[1000px]">
-              <p className="text-[11px] uppercase tracking-[0.35em] text-white/45 sm:text-xs">
+              <p className="text-[11px] uppercase tracking-[0.35em] text-[#d8d8d8] sm:text-xs">
                 {lang === "ru" && "about experience"}
                 {lang === "en" && "about experience"}
                 {lang === "az" && "təcrübə haqqında"}
@@ -527,7 +522,7 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
                 {lang === "az" && "Sakitlik. Etibar. Güvən."}
               </h3>
 
-              <p className="mt-6 max-w-[760px] text-[15px] leading-[1.9] text-white/68 sm:text-[17px] lg:text-[19px]">
+              <p className="mt-6 max-w-[760px] text-[15px] leading-[1.9] text-[#ededed] sm:text-[17px] lg:text-[19px]">
                 {lang === "ru" &&
                   "С первого момента в BeSmile вы ощущаете внимание к деталям и высокий уровень заботы. Здесь профессионализм, эстетика и комфорт соединяются в единую систему, создавая премиальный опыт лечения."}
                 {lang === "en" &&
@@ -541,23 +536,29 @@ export default function AboutClient({ lang, title, aboutBlocks, faqItems = [], }
       </section>
 
       <style jsx>{`
-        .about-rich p {
+        .about-rich :global(*) {
+          color: inherit !important;
+          background-color: transparent !important;
+          -webkit-text-fill-color: currentColor !important;
+        }
+
+        .about-rich :global(p) {
           margin-bottom: 1.2em;
         }
 
-        .about-rich strong,
-        .about-rich b {
+        .about-rich :global(strong),
+        .about-rich :global(b) {
           color: rgba(17, 17, 17, 0.95);
           font-weight: 600;
         }
 
-        .about-rich ul,
-        .about-rich ol {
+        .about-rich :global(ul),
+        .about-rich :global(ol) {
           margin: 1.2em 0;
           padding-left: 1.2em;
         }
 
-        .about-rich li {
+        .about-rich :global(li) {
           margin-bottom: 0.65em;
         }
 

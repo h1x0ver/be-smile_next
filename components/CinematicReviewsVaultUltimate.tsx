@@ -358,17 +358,12 @@ export default function PremiumReviewsPage({
 
           {featuredReview && (
             <div className="mb-5 sm:mb-6 lg:mb-8">
-              <article className="relative overflow-hidden rounded-[30px] border border-white/60 bg-[#111111] p-5 text-white shadow-[0_24px_90px_rgba(17,17,17,0.14)] sm:rounded-[34px] sm:p-6 lg:p-8">
-                <div className="absolute inset-0">
-                  <div className="absolute left-[-10%] top-[-20%] h-[280px] w-[280px] rounded-full bg-[radial-gradient(closest-side,rgba(217,199,162,0.09),transparent)] scale-[1.6]" />
-                  <div className="absolute right-[-5%] bottom-[-20%] h-[260px] w-[260px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.06),transparent)] scale-[1.6]" />
-                  <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]" />
-                </div>
+              <article className="relative overflow-hidden rounded-[30px] border border-white/60 bs-graphite p-5 text-white shadow-[0_24px_90px_rgba(17,17,17,0.14)] sm:rounded-[34px] sm:p-6 lg:p-8">
 
                 <div className="relative z-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
                   <div>
                     <div className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/8 px-4 py-2.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#d7bd92]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#bec1c6]" />
                       <span className="text-[10px] uppercase tracking-[0.28em] text-white/72">
                         {copy.featured}
                       </span>
@@ -383,7 +378,7 @@ export default function PremiumReviewsPage({
                         <div className="text-[15px] font-medium text-white">
                           {featuredReview.author}
                         </div>
-                        <div className="mt-1 text-[10px] uppercase tracking-[0.22em] text-white/42">
+                        <div className="mt-1 text-[10px] uppercase tracking-[0.22em] text-white/65">
                           {copy.verified}
                         </div>
                       </div>
