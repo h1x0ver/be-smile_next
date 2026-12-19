@@ -453,12 +453,18 @@ export async function getGallery() {
 export async function getAboutBlocks() {
   try {
     const res = await fetch(
-      `${DIRECTUS_URL}/items/about?fields=*,image.*,translations.*`,
+      // The Directus relation is named `translitions` in the existing schema.
+      // Keep this spelling here until the collection is renamed in Directus.
+      `${DIRECTUS_URL}/items/about?fields=*,image.*,translitions.*`,
       { next: { revalidate: CMS_REVALIDATE_SECONDS, tags: ["directus"] } }
     );
 
+    if (!res.ok) {
+      throw new Error(`Directus about request failed with ${res.status}`);
+    }
+
     const json = await res.json();
-    return json.data || [];
+    return Array.isArray(json.data) ? json.data : [];
   } catch (err) {
     console.error("❌ getAboutBlocks ERROR:", err);
     return [];
